@@ -75,6 +75,7 @@ public class GlobalExceptionHandler extends AbstractErrorWebExceptionHandler {
             );
         }
 
+        // Para manejar 401 Unauthorized
         if (error instanceof AuthenticationException) {
             return buildErrorResponse(
                     HttpStatus.UNAUTHORIZED,
@@ -84,7 +85,7 @@ public class GlobalExceptionHandler extends AbstractErrorWebExceptionHandler {
             );
         }
 
-        // ✨ NUEVO BLOQUE OPCIONAL PARA MANEJAR 403 FORBIDDEN ✨
+        //  Para manejar 403 FORBIDDEN
         if (error instanceof AccessDeniedException) {
             return buildErrorResponse(
                     HttpStatus.FORBIDDEN,
