@@ -52,8 +52,6 @@ public class GlobalExceptionHandler extends AbstractErrorWebExceptionHandler {
 
 
 
-
-
         // Manejar TokenException
         if (error instanceof TokenException) {
             return buildErrorResponse(

@@ -29,7 +29,7 @@ public class JwtFilter implements WebFilter {
         String path = exchange.getRequest().getPath().value();
 
 
-        if(path.contains("users")) {
+        if(path.contains("actuator")|| path.contains("swagger-ui")|| path.contains("v3/api-docs")) {
             return chain.filter(exchange);
         }
 

@@ -1,5 +1,5 @@
 server:
-  port: 8083
+  port: "${PORT:8083}"
 spring:
   application:
     name: "Reports"
@@ -12,9 +12,9 @@ spring:
       enabled: true
       path: "/h2"
   profiles:
-    active: "local"
+    active: "dev"
 aws:
-  region: us-east-2
+  region: "us-east-2"
   dynamodb:
     endpoint: "http://localhost:8000"
 management:
@@ -39,4 +39,4 @@ entrypoint:
     numberOfThreads: 1
 
 jwt:
-  secret: "${JWT_SECRET:bXlzZWNyZXRrZXlmb3Jqd3RzZWNyZXRrZXltdXN0YmVsb25nZW5vdWdoZm9ySFMyNTZhbGdvcml0aG0}"
+  secret: "${JWT_SECRET}"

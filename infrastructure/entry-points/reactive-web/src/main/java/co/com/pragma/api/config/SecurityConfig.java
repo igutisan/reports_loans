@@ -26,8 +26,12 @@ public class SecurityConfig {
     public SecurityWebFilterChain securityWebFilterChain(ServerHttpSecurity http) {
         return http
                 .csrf(ServerHttpSecurity.CsrfSpec::disable)
-                .authorizeExchange(exchanges -> exchanges.pathMatchers("/api/v1/users").permitAll()
-                        .anyExchange().authenticated()
+                .authorizeExchange(exchanges ->
+                        exchanges.pathMatchers("/actuator/**").permitAll()
+                                .pathMatchers("/swagger-ui/**",
+                                        "/v3/api-docs/**",
+                                        "/webjars/swagger-ui/**").permitAll()
+                                .anyExchange().authenticated()
                 )
                 .exceptionHandling(exceptionHandling -> exceptionHandling
 
